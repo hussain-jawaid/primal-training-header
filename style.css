@@ -1,0 +1,397 @@
+@import url("https://fonts.googleapis.com/css2?family=Abel&family=Anek+Tamil:wght@100..800&family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,100;1,9..40,100&family=Geist+Mono:wght@100..900&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Inter:ital,opsz@0,14..32;1,14..32&family=Manrope:wght@200..800&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap");
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  min-height: 100vh;
+}
+
+body {
+  background-color: white;
+}
+
+/* navbar styling */
+nav {
+  width: 100%;
+  height: 72px;
+  background-color: #e9ecff;
+  border-bottom: 1px solid black; /* Fixed: Added missing border color */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 1.5rem;
+  position: sticky; /* Changed from relative to sticky for top positioning */
+  top: 0; /* Added top: 0 for sticky positioning */
+  z-index: 1000; /* Added z-index to ensure navbar stays above other content */
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.logo img {
+  width: 44px;
+  height: 26px;
+  object-fit: contain;
+}
+
+.logo span {
+  font-family: "Instrument Sans", sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -1px;
+}
+
+.desktopMenu {
+  display: flex;
+  align-items: center;
+  gap: 60px;
+  font-family: "Geist Mono", monospace;
+  font-size: 16px;
+}
+
+.desktopMenu a {
+  text-decoration: none;
+  letter-spacing: -0.7px;
+  transition: all 0.5s ease;
+  color: black;
+}
+
+.desktopMenu a:hover {
+  color: #a7a7a7;
+}
+
+.desktopMenu .btn {
+  display: flex;
+  gap: 0.8rem;
+  background-color: #808cfd;
+  padding: 13px 25px;
+  border-radius: 7px;
+  letter-spacing: -0.7px;
+  cursor: pointer;
+  transition: all 0.5s ease;
+}
+
+.desktopMenu .btn:hover {
+  background-color: black;
+  color: white;
+}
+
+#menuBar {
+  display: none;
+}
+
+#menuBar span {
+  font-size: 38px;
+}
+
+#mobileMenu {
+  display: none;
+  position: absolute;
+  font-family: "Geist Mono", monospace;
+  font-size: 1.7rem;
+  width: 100%;
+  height: auto;
+  background-color: white;
+  left: 0;
+  top: 72px;
+  z-index: 999; /* Added z-index for mobile menu */
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); /* Added shadow for better visual separation */
+  opacity: 0; /* Added for smooth fade-in animation */
+  transform: translateY(-10px); /* Added for smooth slide-in animation */
+  transition: all 0.3s ease; /* Added smooth transition */
+}
+
+#mobileMenu.show {
+  opacity: 1; /* Added for smooth fade-in animation */
+  transform: translateY(0); /* Added for smooth slide-in animation */
+}
+
+#mobileMenu .items {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+#mobileMenu .items a {
+  color: black;
+  text-decoration: none;
+  letter-spacing: -0.7px;
+  padding: 1rem 1.5rem;
+  letter-spacing: -1px;
+}
+
+#mobileMenu .items .about {
+  border-top: 1px solid black;
+}
+
+#mobileMenu .items .btn {
+  display: flex;
+  gap: 0.8rem;
+  background-color: #808cfd;
+  letter-spacing: -0.7px;
+  padding: 1rem 1.5rem;
+  border-top: 1px solid black;
+  border-bottom: 1px solid black;
+  color: white;
+  letter-spacing: -1px;
+}
+
+@keyframes vibrate {
+  0% {
+    transform: translate(0);
+  }
+  20% {
+    transform: translate(-2px, 2px);
+  }
+  40% {
+    transform: translate(-2px, -2px);
+  }
+  60% {
+    transform: translate(2px, 2px);
+  }
+  80% {
+    transform: translate(2px, -2px);
+  }
+  100% {
+    transform: translate(0);
+  }
+}
+
+.logo.vibrate {
+  animation: vibrate 0.3s linear;
+}
+
+/* hero section styling */
+#hero {
+  width: 100%;
+  height: auto;
+}
+
+#hero .heading {
+  font-family: "Anek Tamil", sans-serif;
+  font-size: 7.25rem;
+  padding: 7px 1.5rem;
+  letter-spacing: -7px;
+  font-weight: 900;
+}
+
+#hero .heading span {
+  color: #808cfd;
+}
+
+#hero .content {
+  width: 100%;
+  height: auto;
+  border-top: 1px solid black; /* Fixed: Added missing border color */
+  background-color: transparent; /* Fixed: Changed from 'auto' to 'transparent' */
+  display: flex;
+}
+
+#hero .left_layout {
+  width: 67%;
+}
+
+#hero .left_layout img {
+  width: 100%;
+  height: 100%;
+}
+
+#hero .right_layout {
+  width: 33%;
+  background-color: #e9ecff;
+  padding: 1rem 1rem 5rem 1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+#hero .right_layout h1 {
+  font-family: "Anek Tamil", sans-serif;
+  font-size: 45px;
+  line-height: 0.9;
+}
+
+#hero .right_layout .desc {
+  font-family: "Geist Mono", monospace;
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+  align-items: flex-start;
+}
+
+#hero .right_layout .desc p {
+  font-size: 17px;
+  letter-spacing: -1px;
+}
+
+#hero .right_layout .desc button {
+  border: none;
+  padding: 0.8rem 1.1rem;
+  border-radius: 7px;
+  background-color: transparent;
+  cursor: pointer;
+  font-size: 15px;
+  letter-spacing: -0.7px;
+}
+
+#hero .right_layout .desc button:hover {
+  background-color: black;
+  color: white;
+}
+
+/* Enhanced button hover effects */
+.desktopMenu .btn:hover,
+#hero .right_layout .desc button:hover {
+  transform: translateY(-2px); /* Added subtle lift effect */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15); /* Added shadow on hover */
+}
+
+/* Smooth transitions for all interactive elements */
+.desktopMenu a,
+.desktopMenu .btn,
+#hero .right_layout .desc button {
+  transition: all 0.3s ease; /* Changed from 0.5s to 0.3s for snappier feel */
+}
+
+/* home second section */
+#home2 {
+  width: 100%;
+  height: auto;
+  background-color: #e9ecff;
+  display: flex;
+  border-bottom: 1px solid black;
+}
+
+#home2 .cards h1 {
+  font-family: "Anek Tamil", sans-serif;
+  font-size: 45px;
+}
+
+#home2 .cards p {
+  font-family: "Geist Mono", monospace;
+  font-size: 17px;
+  padding-right: 4rem;
+  letter-spacing: -1px;
+}
+
+#home2 #card1 {
+  border-right: 1px solid black;
+}
+
+#home2 #card1,
+#card2 {
+  padding: 1rem 0 5rem 1rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+#home2 #card3 {
+  width: 33%;
+}
+
+#home2 #card3 img {
+  width: 100%;
+  height: 100%;
+}
+
+@media (max-width: 768px) {
+  .desktopMenu {
+    display: none;
+  }
+
+  #menuBar {
+    display: flex;
+  }
+
+  /* Improved mobile navbar */
+  nav {
+    padding: 0 1rem; /* Reduced padding for mobile */
+  }
+
+  /* Better mobile menu positioning */
+  #mobileMenu {
+    top: 72px; /* Ensure it's positioned correctly below navbar */
+    width: 100vw; /* Full viewport width */
+    left: 0;
+    right: 0;
+  }
+
+  /* hero section responsiveness */
+  #hero .heading {
+    font-size: 37px;
+    letter-spacing: -1px;
+    padding: 20px 1.5rem;
+    line-height: 0.8;
+    font-weight: bolder;
+  }
+
+  #hero .content {
+    flex-direction: column;
+  }
+
+  #hero .left_layout {
+    width: 100%;
+  }
+
+  #hero .right_layout {
+    width: 100%;
+    gap: 0.7rem;
+    padding-bottom: 2rem;
+  }
+
+  #hero .right_layout h1 {
+    font-size: 28px;
+  }
+
+  #hero .right_layout .desc p {
+    font-size: 15px;
+  }
+
+  /* home's second section responsiveness */
+  #home2 {
+    flex-direction: column;
+  }
+
+  #home2 #card3 {
+    order: -1;
+  }
+
+  #home2 .cards {
+    width: 100%;
+  }
+
+  #home2 .cards h1 {
+    font-size: 28px;
+  }
+
+  #home2 .cards p {
+    font-size: 15px;
+  }
+
+  #home2 #card1,
+  #card2 {
+    padding: 1rem 0 2rem 1rem;
+    border-bottom: 1px solid black;
+  }
+
+  #home2 #card3 {
+    width: 100%;
+  }
+
+  #home2 #card3 img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
